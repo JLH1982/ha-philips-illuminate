@@ -99,6 +99,10 @@ class IlluminateLight(IlluminateEntity, LightEntity):
             red, green, blue, white = (round(c * brightness / 255) for c in base)
             payloads.append(cmd_colour(red, green, blue, white))
             expected.update(mode=MODE_STATIC, red=red, green=green, blue=blue, white=white)
+        elif (show := self.state_data.show) is not None and self.state_data.speed != self._data.speed:
+            # The show speed was changed while the lights were off: restart the show at it
+            payloads.append(cmd_show(show, self._data.speed))
+            expected.update(speed=self._data.speed)
 
         if payloads:
             await self._send(*payloads, **expected)

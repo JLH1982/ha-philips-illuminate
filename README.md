@@ -38,7 +38,7 @@ You get three entities per box:
 | Entity | What it does |
 |---|---|
 | `light.illuminate_lights` | On/off, colour + warm white, brightness, and the shows as effects |
-| `number.illuminate_lights_show_speed` | Show speed; changing it restarts the running show at the new speed |
+| `number.illuminate_lights_show_speed` | Show speed; changing it restarts the running show at the new speed. Set while the lights are off, it is kept and used when they next turn on |
 | `select.illuminate_lights_number_of_lights` | How many lights are on the string (25-300, in steps of 25), like the app's "Number of lights" setting. It's under *Configuration* on the device page |
 
 ### Example: run a show at sunset

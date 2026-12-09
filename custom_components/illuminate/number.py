@@ -31,8 +31,10 @@ class IlluminateSpeed(IlluminateEntity, NumberEntity):
         super().__init__(entry, "speed")
 
     def _handle_coordinator_update(self) -> None:
-        if self.state_data.show is not None:
-            self._data.speed = self.state_data.speed  # pick up changes made in the phone app
+        # Pick up speed changes made in the phone app, but only while the lights are on:
+        # a speed set here while they're off is kept and sent when they come back on.
+        if self.state_data.is_on and self.state_data.show is not None:
+            self._data.speed = self.state_data.speed
         super()._handle_coordinator_update()
 
     @property
